@@ -1,0 +1,13 @@
+CC = GCC
+CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
+TARGET = Stack_program
+all: $(TARGET)
+$(TARGET):
+	$(CC) $(CFLAGS) $(TARGET)
+	$(CC) $(CFLAGS) -c main.c
+	$(CC) $(CFLAGS) -c Stack.c
+run: $(TARGET)
+	./$(TARGET)
+clean:
+	rm -f $(TARGET)
+.PHONY: all run clean
